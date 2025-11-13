@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.sebas.androidcompsoecourse.navigation.AppNavigation
 import com.sebas.androidcompsoecourse.ui.theme.AndroidCompsoeCourseTheme
 
 class MainActivity : ComponentActivity() {
@@ -41,73 +42,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AndroidCompsoeCourseTheme {
-                LayoutMain()
-            }
-        }
-    }
-}
-
-
-@Preview
-@Composable
-fun LayoutMain() {
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text("Hola Soy un topbar")
-                }
-            )
-        },
-        bottomBar = {
-            BottomAppBar {
-                Text("Hola Soy un topbar")
-                Text("Hola Soy un topbar")
-            }
-        }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(innerPadding),
-            verticalArrangement = Arrangement.Top,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text("INICIE SESION")
-            OutlinedTextField(
-                value = "",
-                onValueChange = {
-
-                },
-                label = {
-                    Text("Ingresa user")
-                }
-            )
-            OutlinedTextField(
-                value = "",
-                onValueChange = {
-
-                },
-                label = {
-                    Text("Ingresa password")
-                }
-            )
-
-            Button(
-                onClick = {}
-            ) {
-                Text("Inicie sesion")
-            }
-
-            Row {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.ExitToApp,
-                    contentDescription = ""
-                )
-
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.List,
-                    contentDescription = ""
-                )
+                AppNavigation()
             }
         }
     }
